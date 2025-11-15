@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfólio — Gabriel Cainan</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+        padding: 20px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+      }
+      p {
+        color: #d9dee7;
+      }
+      .btn {
+        background: #18cb96;
+        border: 0;
+        padding: 10px 16px;
+        border-radius: 6px;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        margin: 6px 4px;
+      }
+      .section {
+        background: #1e293b;
+        padding: 16px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+      .hidden {
+        display: none;
+      }
+      .card {
+        background: #334155;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        color: #f1f5f9;
+      }
+      .promo {
+        background: #18cb96;
+        color: white;
+      }
+
+      /* Responsividade */
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+        header h1 {
+          font-size: 1.6rem;
+        }
+        #menu {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        #menu button {
+          flex: 1 1 45%;
+          font-size: 0.9rem;
+          padding: 10px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          padding: 15px;
+        }
+        .card h3 {
+          font-size: 1.2rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>GuiAV</h1>
+      <p>Projetos de Extensão • Disciplinas • Provas</p>
+
+      <!-- MENU -->
+      <div id="menu">
+        <button class="btn" onclick="goTo('servicos')">Serviços</button>
+        <button class="btn" onclick="goTo('projetos')">Projetos</button>
+        <button class="btn" onclick="goTo('contato')">Contato</button>
+      </div>
+    </header>
+
+    <!-- SEÇÃO SERVIÇOS -->
+    <div id="servicos" class="section hidden">
+      <h2>Serviços</h2>
+
+      <div class="card">
+        <h3>Projeto de Extensão</h3>
+        <p><strong>R$ 180 | Um projeto único para você</strong></p>
+      </div>
+
+      <div class="card">
+        <h3>Disciplina</h3>
+        <p><strong>R$ 120</strong></p>
+        <p>Toda a disciplina virtual prontinha</p>
+      </div>
+
+      <div class="card">
+        <h3>Disciplina online Completa</h3>
+        <p>Atividade virtual + discursiva + prova online</p>
+        <p><strong>R$ 200</strong></p>
+        <p>Livra você da prova</p>
+      </div>
+
+      <div class="card">
+        <h3>Transversal Completa</h3>
+        <p><strong>R$ 250</strong></p>
+        <p>Atinga todos os 3500 pontos da Transversal de uma vez</p>
+      </div>
+
+      <div class="card">
+        <h3>Competências para a Vida</h3>
+        <p><strong>R$ 50</strong></p>
+      </div>
+
+      <div class="card promo">
+        <h3>🔥 Promoção</h3>
+
+        <p>Projeto de Extensão + Competências para a Vida</p>
+        <p><strong>R$ 209,99</strong></p>
+
+        <p>Projeto de Extensão + Disciplina</p>
+        <p><strong>R$ 239,99</strong></p>
+
+        <p>Projeto de Extensão + Transversal Completa</p>
+        <p><strong>R$ 339,99</strong></p>
+      </div>
+    </div>
+
+    <!-- SEÇÃO PROJETOS -->
+    <div id="projetos" class="section hidden">
+      <h2>Projetos Recentes</h2>
+
+      <div class="card">
+        <p>
+          Programa de ação e difusão Social — Projeto do curso de Ciência da
+          Computação.
+        </p>
+
+        <p>
+          Programa de Educação Científica e Tecnológica de Aplicada - Projeto do
+          curso de Engenharia Civil
+        </p>
+
+        <p>
+          Programa de Educação Científica e Tecnológica de Aplicada - Desenho
+          Técnico Projetivo, Eng Civil
+        </p>
+
+        <p>
+          Programa de ação e Difulsão Cultural - Inteligência Artificial,
+          Ciências da Computação
+        </p>
+      </div>
+
+      <div class="card">Slides</div>
+
+      <div class="card">ggg</div>
+    </div>
+
+    <!-- SEÇÃO CONTATO -->
+    <div id="contato" class="section hidden">
+      <h2>Contato</h2>
+      <p>E-mail: guiav.atv@gmail.com</p>
+      <p>WhatsApp: (98)984939202</p>
+      <p>Instagram: @guiav.atv</p>
+    </div>
+
+    <!-- SCRIPT DE NAVEGAÇÃO -->
+    <script>
+      function goTo(id) {
+        // Esconder todas as seções
+        document.querySelectorAll(".section").forEach((sec) => {
+          sec.classList.add("hidden");
+        });
+
+        // Mostrar a seção clicada
+        const section = document.getElementById(id);
+        section.classList.remove("hidden");
+
+        // Rolagem suave
+        section.scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
